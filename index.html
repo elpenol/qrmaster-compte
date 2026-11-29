@@ -1,163 +1,470 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Compte QR Master EP</title>
-<link rel="icon" href="logo.png">
-<style>
-  :root {
-    --ink: #0a1430; --royal: #1e4fd8; --electric: #2f7bff; --cyan: #22d3ee;
-    --bg: #f3f6fc; --border: #e3e9f4; --text: #0f1b33; --muted: #5b6b86;
-    --ok: #10b981; --err: #f43f5e;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    background: radial-gradient(circle at 85% 0%, rgba(34,211,238,.18), transparent 45%), var(--bg);
-    color: var(--text); padding: 16px;
-  }
-  .card {
-    width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--border);
-    border-radius: 24px; padding: 32px 28px; box-shadow: 0 18px 40px rgba(15,42,92,.10);
-    text-align: center;
-  }
-  .logo { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 0 30px rgba(34,211,238,.45); }
-  h1 { font-size: 24px; margin: 18px 0 6px; letter-spacing: -.3px; }
-  p { color: var(--muted); line-height: 1.55; margin: 8px 0; }
-  .icon { width: 64px; height: 64px; border-radius: 50%; margin: 6px auto 0; display: grid; place-items: center; font-size: 32px; }
-  .ok { background: rgba(16,185,129,.12); color: var(--ok); }
-  .err { background: rgba(244,63,94,.12); color: var(--err); }
-  form { text-align: left; margin-top: 18px; }
-  label { display: block; font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
-  input {
-    width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 14px;
-    font-size: 16px; background: #f8fafe; outline: none;
-  }
-  input:focus { border-color: var(--electric); }
-  button {
-    width: 100%; margin-top: 20px; padding: 15px; border: 0; border-radius: 14px; cursor: pointer;
-    font-size: 16px; font-weight: 800; color: #fff;
-    background: linear-gradient(135deg, var(--electric), var(--cyan));
-    box-shadow: 0 8px 18px rgba(47,123,255,.35);
-  }
-  button:disabled { opacity: .5; cursor: default; }
-  .msg { margin-top: 14px; font-weight: 600; font-size: 14px; }
-  .msg.error { color: var(--err); }
-  .hidden { display: none; }
-  footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Compte QR Master EP</title>
+  <link rel="icon" href="logo.png">
+
+  <style>
+    :root {
+      --ink: #0a1430;
+      --royal: #1e4fd8;
+      --electric: #2f7bff;
+      --cyan: #22d3ee;
+      --bg: #f3f6fc;
+      --border: #e3e9f4;
+      --text: #0f1b33;
+      --muted: #5b6b86;
+      --ok: #10b981;
+      --err: #f43f5e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(34,211,238,.18), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 18px 40px rgba(15,42,92,.10);
+      text-align: center;
+    }
+
+    .logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(34,211,238,.45);
+      object-fit: contain;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 18px 0 6px;
+      letter-spacing: -.3px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 8px 0;
+    }
+
+    .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 6px auto 0;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .ok { background: rgba(16,185,129,.12); color: var(--ok); }
+    .err { background: rgba(244,63,94,.12); color: var(--err); }
+
+    form { text-align: left; margin-top: 18px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 14px 0 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-size: 16px;
+      background: #f8fafe;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--electric); }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--electric), var(--cyan));
+      box-shadow: 0 8px 18px rgba(47,123,255,.35);
+    }
+
+    button:disabled { opacity: .5; cursor: not-allowed; }
+
+    .msg {
+      margin-top: 14px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .msg.error { color: var(--err); }
+    .msg.success { color: var(--ok); }
+    .hidden { display: none !important; }
+
+    footer {
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
 </head>
+
 <body>
-<main class="card">
-  <img class="logo" src="logo.png" alt="QR Master EP">
+  <main class="card">
+    <img class="logo" src="logo.png" alt="QR Master EP">
 
-  <!-- État affiché selon le lien reçu par e-mail -->
-  <section id="loading"><h1>Un instant…</h1><p>Vérification du lien.</p></section>
+    <section id="loading" aria-live="polite">
+      <h1>Un instant…</h1>
+      <p>Vérification sécurisée de votre lien.</p>
+    </section>
 
-  <section id="confirmed" class="hidden">
-    <div class="icon ok">✓</div>
-    <h1>Adresse confirmée</h1>
-    <p>Votre compte QR Master EP est activé.</p>
-    <p><strong>Retournez dans l’application</strong> et connectez-vous avec votre e-mail et votre mot de passe.</p>
-  </section>
+    <section id="confirmed" class="hidden" aria-live="polite">
+      <div class="icon ok" aria-hidden="true">✓</div>
+      <h1>Adresse confirmée</h1>
+      <p>Votre adresse e-mail a été vérifiée avec succès.</p>
+      <p><strong>Retournez dans l’application</strong> et connectez-vous avec votre e-mail et votre mot de passe.</p>
+    </section>
 
-  <section id="recovery" class="hidden">
-    <h1>Nouveau mot de passe</h1>
-    <p id="recovery-email">Choisissez votre nouveau mot de passe.</p>
-    <form id="recovery-form" novalidate>
-      <label for="pw1">Nouveau mot de passe</label>
-      <input id="pw1" type="password" autocomplete="new-password" minlength="8" required>
-      <label for="pw2">Confirmer le mot de passe</label>
-      <input id="pw2" type="password" autocomplete="new-password" minlength="8" required>
-      <button id="save" type="submit">Enregistrer</button>
-      <div id="recovery-msg" class="msg"></div>
-    </form>
-  </section>
+    <section id="recovery" class="hidden">
+      <h1>Nouveau mot de passe</h1>
+      <p id="recovery-email">Choisissez votre nouveau mot de passe.</p>
 
-  <section id="saved" class="hidden">
-    <div class="icon ok">✓</div>
-    <h1>Mot de passe modifié</h1>
-    <p><strong>Retournez dans l’application</strong> et connectez-vous avec votre nouveau mot de passe.</p>
-  </section>
+      <form id="recovery-form" novalidate>
+        <label for="pw1">Nouveau mot de passe</label>
+        <input
+          id="pw1"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          maxlength="72"
+          required
+        >
 
-  <section id="failed" class="hidden">
-    <div class="icon err">!</div>
-    <h1>Lien invalide ou expiré</h1>
-    <p id="failed-detail">Ce lien a déjà été utilisé ou n’est plus valable.</p>
-    <p>Dans l’application, recommencez l’inscription ou utilisez « Mot de passe oublié » pour recevoir un nouveau lien.</p>
-  </section>
+        <label for="pw2">Confirmer le mot de passe</label>
+        <input
+          id="pw2"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          maxlength="72"
+          required
+        >
 
-  <section id="idle" class="hidden">
-    <h1>QR Master EP</h1>
-    <p>Cette page sert à confirmer votre adresse e-mail et à choisir un nouveau mot de passe, à partir des liens envoyés par l’application.</p>
-  </section>
+        <button id="save" type="submit">Enregistrer</button>
+        <div id="recovery-msg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
 
-  <footer>QR Master EP · Générer, lire et gérer vos QR codes</footer>
-</main>
+    <section id="saved" class="hidden" aria-live="polite">
+      <div class="icon ok" aria-hidden="true">✓</div>
+      <h1>Mot de passe modifié</h1>
+      <p>Votre nouveau mot de passe a été enregistré avec succès.</p>
+      <p><strong>Retournez dans l’application</strong> et connectez-vous avec votre nouveau mot de passe.</p>
+    </section>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
-<script>
-  // Projet Supabase de QR Master EP. La clé « publishable » est publique par
-  // conception : les données sont protégées côté serveur.
-  const SUPABASE_URL = 'https://uqjltydhntwusvwpbxft.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_nBuLk40ohHrpd4SFHK6Ltw_7o10W4nx';
+    <section id="failed" class="hidden" aria-live="polite">
+      <div class="icon err" aria-hidden="true">!</div>
+      <h1>Lien invalide ou expiré</h1>
+      <p id="failed-detail">Ce lien n’est plus valable ou a déjà été utilisé.</p>
+      <p>Dans l’application, recommencez l’inscription ou utilisez « Mot de passe oublié » pour recevoir un nouveau lien.</p>
+    </section>
 
-  const show = (id) => {
-    for (const s of document.querySelectorAll('main > section')) s.classList.add('hidden');
-    document.getElementById(id).classList.remove('hidden');
-  };
+    <section id="outdated" class="hidden" aria-live="polite">
+      <div class="icon err" aria-hidden="true">!</div>
+      <h1>Lien incompatible</h1>
+      <p>Ce lien provient d’un ancien mécanisme d’authentification et ne peut pas être traité par cette page.</p>
+      <p>Ouvrez la dernière version de QR Master EP et demandez un nouveau lien.</p>
+    </section>
 
-  const params = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
-  const type = params.get('type');
-  const error = params.get('error_description') || params.get('error');
+    <section id="idle" class="hidden">
+      <h1>QR Master EP</h1>
+      <p>Cette page permet de confirmer votre adresse e-mail et de choisir un nouveau mot de passe à partir des liens envoyés par l’application.</p>
+    </section>
 
-  const translate = (m) => {
-    if (!m) return '';
-    if (/expired|invalid/i.test(m)) return 'Ce lien a expiré ou a déjà été utilisé.';
-    return m.replace(/\+/g, ' ');
-  };
+    <footer>QR Master EP · Générer, lire et gérer vos QR codes</footer>
+  </main>
 
-  if (error) {
-    document.getElementById('failed-detail').textContent = translate(error);
-    show('failed');
-  } else if (type === 'signup' || type === 'email_change' || type === 'invite' || type === 'magiclink') {
-    show('confirmed');
-  } else if (type === 'recovery') {
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script>
+    'use strict';
+    
+    const SUPABASE_URL = 'https://uqjltydhntwusvwpbxft.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_nBuLk40ohHrpd4SFHK6Ltw_7o10W4nx';
+
     const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-      auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: false },
-    });
-    client.auth.getSession().then(({ data }) => {
-      if (!data.session) { show('failed'); return; }
-      const email = data.session.user && data.session.user.email;
-      if (email) document.getElementById('recovery-email').textContent = 'Compte : ' + email;
-      history.replaceState(null, '', location.pathname);
-      show('recovery');
+      auth: {
+        // Cette page reste compatible avec les liens implicites déjà émis.
+        // Le nouveau modèle d'e-mail utilisera token_hash + verifyOtp.
+        flowType: 'implicit',
+        detectSessionInUrl: true,
+        persistSession: false,
+        autoRefreshToken: false
+      }
     });
 
-    const form = document.getElementById('recovery-form');
-    const msg = document.getElementById('recovery-msg');
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pw1 = document.getElementById('pw1').value;
-      const pw2 = document.getElementById('pw2').value;
-      msg.className = 'msg error';
-      if (pw1.length < 8) { msg.textContent = '8 caractères minimum.'; return; }
-      if (!/[A-Za-zÀ-ÿ]/.test(pw1) || !/\d/.test(pw1)) { msg.textContent = 'Mélangez lettres et chiffres.'; return; }
-      if (pw1 !== pw2) { msg.textContent = 'Les mots de passe ne correspondent pas.'; return; }
-      const button = document.getElementById('save');
-      button.disabled = true; msg.textContent = '';
-      const { error } = await client.auth.updateUser({ password: pw1 });
-      button.disabled = false;
-      if (error) { msg.textContent = 'Échec : ' + translate(error.message); return; }
-      await client.auth.signOut();
-      show('saved');
+    const $ = (id) => document.getElementById(id);
+
+    function show(id) {
+      document.querySelectorAll('main > section').forEach((section) => {
+        section.classList.add('hidden');
+      });
+      $(id).classList.remove('hidden');
+    }
+
+    function cleanUrl() {
+      // Retire les jetons et codes de l'historique visible du navigateur.
+      history.replaceState(null, document.title, location.pathname);
+    }
+
+    function fail(message) {
+      $('failed-detail').textContent =
+        message || 'Ce lien est invalide, expiré ou a déjà été utilisé.';
+      cleanUrl();
+      show('failed');
+    }
+
+    function safeErrorMessage(error) {
+      const message = String(error?.message || '').toLowerCase();
+
+      if (/expired|invalid|otp|token|already been used/.test(message)) {
+        return 'Ce lien a expiré, est invalide ou a déjà été utilisé. Demandez un nouveau lien depuis l’application.';
+      }
+
+      if (/network|fetch|timeout/.test(message)) {
+        return 'Impossible de contacter le serveur. Vérifiez votre connexion Internet puis réessayez.';
+      }
+
+      if (/password/.test(message)) {
+        return 'Le mot de passe ne respecte pas les exigences de sécurité configurées.';
+      }
+
+      return 'Une erreur est survenue. Veuillez demander un nouveau lien depuis l’application.';
+    }
+
+    const hashParams = new URLSearchParams(location.hash.slice(1));
+    const queryParams = new URLSearchParams(location.search);
+
+    function getParam(name) {
+      return hashParams.get(name) || queryParams.get(name);
+    }
+
+    const linkType = getParam('type');
+    const tokenHash = queryParams.get('token_hash') || hashParams.get('token_hash');
+    const code = queryParams.get('code');
+    const urlError = getParam('error_description') || getParam('error');
+
+    const SUPPORTED_TYPES = new Set([
+      'signup',
+      'recovery',
+      'invite',
+      'magiclink',
+      'email_change',
+      'email'
+    ]);
+
+    async function openRecovery(session) {
+      if (!session?.user) {
+        fail();
+        return;
+      }
+
+      if (session.user.email) {
+        $('recovery-email').textContent = 'Compte : ' + session.user.email;
+      }
+
+      cleanUrl();
+      show('recovery');
+    }
+
+    async function signOutLocal() {
+      // La page ne doit pas conserver une session après une confirmation.
+      // scope local évite de révoquer les autres sessions de l'utilisateur.
+      try {
+        await client.auth.signOut({ scope: 'local' });
+      } catch (_) {
+        // La confirmation a déjà été validée ; l'échec de nettoyage
+        // local ne doit pas transformer cette validation en échec.
+      }
+    }
+
+    async function processLink() {
+      try {
+        if (urlError) {
+          fail('Ce lien est invalide ou expiré. Demandez un nouveau lien depuis l’application.');
+          return;
+        }
+
+        if (linkType && !SUPPORTED_TYPES.has(linkType)) {
+          fail();
+          return;
+        }
+        if (tokenHash && linkType) {
+          const { data, error } = await client.auth.verifyOtp({
+            token_hash: tokenHash,
+            type: linkType
+          });
+
+          if (error) {
+            fail(safeErrorMessage(error));
+            return;
+          }
+
+          if (linkType === 'recovery') {
+            await openRecovery(data.session);
+            return;
+          }
+
+          if (!data.user) {
+            fail();
+            return;
+          }
+
+          cleanUrl();
+          await signOutLocal();
+          show('confirmed');
+          return;
+        }
+        if (code) {
+          cleanUrl();
+          show('outdated');
+          return;
+        }
+        const hasImplicitTokens =
+          hashParams.has('access_token') &&
+          hashParams.has('refresh_token');
+
+        if (hasImplicitTokens) {
+          const { data, error } = await client.auth.getSession();
+
+          if (error || !data.session?.user) {
+            fail(error ? safeErrorMessage(error) : undefined);
+            return;
+          }
+
+          if (linkType === 'recovery') {
+            await openRecovery(data.session);
+            return;
+          }
+
+          if (['signup', 'invite', 'magiclink', 'email_change', 'email'].includes(linkType)) {
+            cleanUrl();
+            await signOutLocal();
+            show('confirmed');
+            return;
+          }
+
+          fail();
+          return;
+        }
+
+        // Aucun lien d'authentification : page d'information.
+        cleanUrl();
+        show('idle');
+
+      } catch (_) {
+        fail('Une erreur technique empêche de vérifier ce lien. Demandez-en un nouveau depuis l’application.');
+      }
+    }
+
+    $('recovery-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const password1 = $('pw1').value;
+      const password2 = $('pw2').value;
+      const message = $('recovery-msg');
+      const button = $('save');
+
+      message.className = 'msg error';
+      message.textContent = '';
+
+      if (password1.length < 8) {
+        message.textContent = 'Le mot de passe doit contenir au moins 8 caractères.';
+        return;
+      }
+
+      if (password1.length > 72) {
+        message.textContent = 'Le mot de passe est trop long.';
+        return;
+      }
+
+      if (!/[A-Za-zÀ-ÿ]/.test(password1) || !/\d/.test(password1)) {
+        message.textContent = 'Utilisez un mélange de lettres et de chiffres.';
+        return;
+      }
+
+      if (password1 !== password2) {
+        message.textContent = 'Les deux mots de passe ne correspondent pas.';
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Enregistrement…';
+
+      try {
+        // Vérifie que le jeton de récupération a bien créé une session.
+        const { data: sessionData, error: sessionError } =
+          await client.auth.getSession();
+
+        if (sessionError || !sessionData.session?.user) {
+          message.textContent = 'Votre session de récupération a expiré. Demandez un nouveau lien.';
+          return;
+        }
+
+        const { error } = await client.auth.updateUser({
+          password: password1
+        });
+
+        if (error) {
+          message.textContent = safeErrorMessage(error);
+          return;
+        }
+
+        // Déconnexion limitée à cette page/navigateur.
+        await client.auth.signOut({ scope: 'local' });
+
+        $('recovery-form').reset();
+        message.textContent = '';
+        show('saved');
+
+      } catch (_) {
+        message.textContent = 'Impossible de modifier le mot de passe. Vérifiez votre connexion puis réessayez.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Enregistrer';
+      }
     });
-  } else {
-    show('idle');
-  }
-</script>
+
+    processLink();
+  </script>
 </body>
 </html>
